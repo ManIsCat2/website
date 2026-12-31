@@ -1,1 +1,63 @@
-<img src="image.png">
+<style>
+    body {
+        background: #151515;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .images {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+
+    .images img {
+        max-height: 500px;
+        max-width: 500px;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    h2 {
+        font-size: 20px;
+        font-weight: normal;
+    }
+
+    #nikoReact {
+        position: fixed;
+        z-index: 9999;
+        text-align: center;
+        pointer-events: none;
+    }
+
+    #nikoReact img {
+        width: 120px;
+        height: auto;
+    }
+</style>
+
+<div>
+    <h2>maniscat selfie</h2>
+    <img src="image.png" width="150" alt="ManIsCat" />
+</div>
+
+<div id="nikoReact">
+    <h2>live niko reaction</h2>
+    <img src="niko.webp" alt="Niko" />
+</div>
+
+<script>
+    function randomizeNiko() {
+        const niko = document.getElementById("nikoReact");
+
+        niko.style.left = Math.random() * Math.max(0, window.innerWidth - niko.offsetWidth) + "px";
+        niko.style.top = Math.random() * Math.max(0, window.innerHeight - niko.offsetHeight) + "px";
+    }
+
+    window.addEventListener("load", randomizeNiko);
+    window.addEventListener("resize", randomizeNiko);
+</script>
